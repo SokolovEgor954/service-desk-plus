@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Service Desk Plus{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <nav>
+        <div style="max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px;">
+            <a href="/" style="color: #4cff80; text-decoration: none; font-size: 1.4rem; font-weight: bold;">
+                > SERVICE-DESK-PLUS
+            </a>
+            <div style="display: flex; gap: 20px;">
+                <a href="/" style="color: #4cff80; text-decoration: none;">[ ГОЛОВНА ]</a>
+
+                {% if request.cookies.get("access_token") %}
+                    <a href="/profile" style="color: #4cff80; text-decoration: none;">[ ПРОФІЛЬ ]</a>
+                    <a href="/my_all_problems" style="color: #4cff80; text-decoration: none;">[ МОЇ ЗАПИТИ ]</a>
+                    <form action="/logout" method="post" style="margin: 0;">
+                        <button type="submit" style="border: 1px solid #ff5050; color: #ff5050; background: none; cursor: pointer;">ВИХІД</button>
+                    </form>
+                {% else %}
+                    <a href="/login" style="color: #4cff80; text-decoration: none;">[ ВХІД ]</a>
+                    <a href="/register" style="color: #4cff80; text-decoration: none;">[ РЕЄСТРАЦІЯ ]</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main style="max-width: 1000px; margin: 40px auto; padding: 0 20px; flex: 1;">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer style="text-align: center; padding: 20px; opacity: 0.6; font-size: 0.8rem;">
+        > TERMINAL: ACTIVE | NODE: SD-PLUS-01 | © 2026
+    </footer>
+</body>
+</html>

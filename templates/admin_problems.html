@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 1000px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 2px solid var(--green); padding-bottom: 10px;">
+        <h2 style="margin: 0;">[ ПУЛЬТ КЕРУВАННЯ ВЛАСНИМИ ЗАДАЧАМИ ]</h2>
+        <span style="font-size: 0.8rem; opacity: 0.6;">АВТОРИЗОВАНИЙ ДОСТУП: АДМІНІСТРАТОР</span>
+    </div>
+
+    {% if message %}
+    <div class="terminal-panel" style="border-color: var(--green); color: var(--green); text-align: center; margin-bottom: 20px; padding: 10px; animation: blink 2s infinite;">
+        {{ message }}
+    </div>
+    {% endif %}
+
+    <div style="display: flex; flex-direction: column; gap: 15px;">
+        {% for p in problems %}
+        <div class="terminal-panel" style="display: flex; gap: 20px; align-items: center; padding: 15px; border-left: 5px solid {% if p.status == 'Є відповідь' %}#00ccff{% else %}#ff9900{% endif %};">
+
+            <div style="width: 100px; height: 100px; flex-shrink: 0; border: 1px solid var(--green); background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;">
+                {% if p.image_url %}
+                    <img src="{{ url_for('static', path='/' + p.image_url) }}"
+                         style="width: 100%; height: 100%; object-fit: cover; filter: sepia(100%) hue-rotate(70deg) brightness(1.1) contrast(1.3);">
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: repeating-linear-gradient(0deg, rgba(0,255,0,0.05) 0px, rgba(0,255,0,0.05) 1px, transparent 2px); pointer-events: none;"></div>
+                {% else %}
+                    <div style="text-align: center; opacity: 0.3;">
+                        <span style="font-size: 1.5rem;">❓</span>
+                        <p style="font-size: 0.5rem; margin: 0;">NO IMAGE</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div style="flex-grow: 1;">
+                <div style="display: flex; justify-content: space-between;">
+                    <h3 style="margin: 0; font-size: 1.3rem; color: #fff; letter-spacing: 1px;">{{ p.title }}</h3>
+                    <span style="color: var(--green); font-family: monospace;">#ID-{{ p.id }}</span>
+                </div>
+
+                <p style="margin: 8px 0; font-size: 0.9rem; opacity: 0.8; height: 1.2em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                    {{ p.description }}
+                </p>
+
+                <div style="display: flex; gap: 20px; font-size: 0.8rem;">
+                    <span>СТАТУС: <b style="color: #ff9900;">{{ p.status.upper() }}</b></span>
+                    <span style="opacity: 0.6;">КЛІЄНТ ID: #{{ p.user_id }}</span>
+                    {% if p.wanted_time %}
+                        <span style="color: #ff5050;">ДЕЛЛАЙН: {{ p.wanted_time }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 8px; min-width: 150px;">
+                <a href="/add_answer?problem_id={{ p.id }}" class="action-button" style="text-align: center; text-decoration: none; font-size: 0.8rem; background: rgba(0, 204, 255, 0.1); border-color: #00ccff; color: #00ccff;">
+                    [ ДІАЛОГ ]
+                </a>
+                <a href="/service_complete?problem_id={{ p.id }}" class="action-button" style="text-align: center; text-decoration: none; font-size: 0.8rem; background: rgba(76, 255, 128, 0.1);">
+                    [ ЗАВЕРШИТИ ]
+                </a>
+                <form action="/delete_problem" method="post" onsubmit="return confirm('☢ УВАГА: Видалити запит з протоколу?')">
+                    <input type="hidden" name="problem_id" value="{{ p.id }}">
+                    <button type="submit" style="width: 100%; background: transparent; border: 1px solid #ff5050; color: #ff5050; cursor: pointer; padding: 5px; font-family: inherit; font-size: 0.7rem;">
+                        [ ВИДАЛИТИ ]
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% else %}
+        <div class="terminal-panel" style="text-align: center; padding: 60px; border-style: dashed; opacity: 0.5;">
+            <h3>> АКТИВНІ ЗАДАЧІ ВІДСУТНІ</h3>
+            <p>Перевірте <a href="/new_problems" style="color: var(--green);">чергу нових надходжень</a></p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="text-align: center; margin-top: 40px;">
+        <a href="/all_problems_stats" style="color: var(--green); opacity: 0.6; text-decoration: none; font-size: 0.8rem;">
+            🔍 ПЕРЕГЛЯНУТИ ГЛОБАЛЬНУ СТАТИСТИКУ
+        </a>
+    </div>
+</div>
+
+<style>
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+</style>
+{% endblock %}

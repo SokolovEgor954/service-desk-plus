@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="text-align: center; padding: 60px 20px;">
+    <div style="font-size: 5rem; font-weight: 800; color: var(--border); line-height: 1;">{{ code }}</div>
+    <h2 style="margin: 20px 0;">{{ title }}</h2>
+    <p style="color: var(--muted); margin-bottom: 30px;">{{ message }}</p>
+
+    <a href="/" style="display: inline-block; background: var(--accent); color: white; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: 600;">
+        ← На головну
+    </a>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="terminal-panel" style="max-width: 650px; margin: 0 auto;">
+    <h2>> ВІДПОВІДЬ НА ЗАПИТ #{{ id }}</h2>
+
+    <div style="border: 1px solid rgba(76,255,128,0.4); padding: 15px; margin-bottom: 20px; background: rgba(76,255,128,0.03);">
+        <label style="opacity: 0.6; font-size: 0.7rem;">[ ОПИС ВІД КОРИСТУВАЧА ]</label>
+        <p style="margin: 5px 0 0;">{{ problem.description }}</p>
+    </div>
+
+    {% if previous_answers %}
+    <div style="margin-bottom: 25px;">
+        <label style="opacity: 0.6; font-size: 0.7rem;">[ ПОПЕРЕДНІ ПОВІДОМЛЕННЯ ]</label>
+        {% for ans in previous_answers %}
+        <div style="border-left: 2px solid var(--green); padding-left: 15px; margin-top: 10px;">
+            <p style="margin: 0; font-size: 0.9rem;">{{ ans.message }}</p>
+            <small style="opacity: 0.5;">СТАТУС: {{ ans.message_status }}</small>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <form action="/add_answer" method="post">
+        <input type="hidden" name="problem_id" value="{{ id }}">
+        <label>> ВАШЕ ПОВІДОМЛЕННЯ:</label>
+        <textarea name="message" rows="5" placeholder="Введіть текст..." required></textarea>
+        <button type="submit" style="width: 100%; margin-top: 20px;">НАДІСЛАТИ ВІДПОВІДЬ</button>
+    </form>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="/admin_problems" style="font-size: 0.8rem;">← ПОВЕРНУТИСЯ ДО СПИСКУ ЗАДАЧ</a>
+    </div>
+</div>
+{% endblock %}

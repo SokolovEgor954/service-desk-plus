@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="terminal-panel" style="max-width: 900px; margin: 0 auto;">
+    <div style="text-align: center; border-bottom: 2px solid var(--green); padding-bottom: 20px; margin-bottom: 30px;">
+        <h2 style="margin: 0;">[ ЕФЕКТИВНІСТЬ ПЕРСОНАЛУ ]</h2>
+        <p style="opacity: 0.6; font-size: 0.8rem;">Звіт сформовано на основі оплачених замовлень</p>
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr style="border-bottom: 1px solid var(--green); background: rgba(76,255,128,0.1);">
+                <th style="padding: 15px;">АДМІНІСТРАТОР</th>
+                <th style="padding: 15px; text-align: center;">ВИКОНАНО</th>
+                <th style="padding: 15px; text-align: right;">ПРИБУТОК (UAH)</th>
+                <th style="padding: 15px; text-align: right;">СЕРЕДНІЙ ЧЕК</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for admin in admins %}
+            <tr style="border-bottom: 1px solid rgba(76,255,128,0.1);">
+                <td style="padding: 15px; font-weight: bold; color: var(--green);">@{{ admin.username }}</td>
+                <td style="padding: 15px; text-align: center;">{{ admin.total_tasks }}</td>
+                <td style="padding: 15px; text-align: right; color: #fff;">{{ "%.2f"|format(admin.total_profit / 100) }}</td>
+                <td style="padding: 15px; text-align: right; opacity: 0.8;">{{ "%.2f"|format(admin.avg_price / 100) }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" style="padding: 30px; text-align: center; opacity: 0.5;">Дані про оплачені замовлення відсутні</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div style="margin-top: 30px; text-align: center;">
+        <a href="/all_problems_stats" style="color: var(--green); text-decoration: none; font-size: 0.9rem;">← НАЗАД ДО ЗАГАЛЬНОЇ СТАТИСТИКИ</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="terminal-panel" style="max-width: 800px; margin: 0 auto; border-style: double; border-width: 3px;">
+
+    <div style="text-align: center; border-bottom: 2px solid var(--green); padding-bottom: 20px; margin-bottom: 30px;">
+        <h1 style="margin: 0; letter-spacing: 4px;">SERVICE DESK PLUS</h1>
+        <p style="margin: 5px 0 0; font-weight: bold; opacity: 0.8;">> СТАТУС ТЕХНІЧНОГО ЗАПИТУ</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 30px; border: 1px dashed rgba(76,255,128,0.3); padding: 15px;">
+        <div>ЗАПИТ: <span style="color: #fff;">#{{ problem.id }}</span></div>
+        <div style="text-align: right;">ОБ'ЄКТ: <span style="color: #fff;">{{ problem.title }}</span></div>
+    </div>
+
+    {% if service_record.is_paid %}
+        <div style="background: rgba(76,255,128,0.05); padding: 20px; border: 1px solid var(--green);">
+            <div style="margin-bottom: 25px;">
+                <label style="background: rgba(76,255,128,0.15); padding: 4px 10px; display: inline-block; margin-bottom: 10px;">
+                    [ ВИКОНАНІ РОБОТИ ]
+                </label>
+                <p style="white-space: pre-wrap; margin: 0; border-left: 2px solid var(--green); padding-left: 15px;">{{ service_record.work_done }}</p>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <label style="background: rgba(76,255,128,0.15); padding: 4px 10px; display: inline-block; margin-bottom: 10px;">
+                    [ ВИКОРИСТАНІ КОМПЛЕКТУЮЧІ ]
+                </label>
+                <p style="white-space: pre-wrap; margin: 0; border-left: 2px solid var(--green); padding-left: 15px;">{{ service_record.parts_used if service_record.parts_used else 'НЕ ВИКОРИСТОВУВАЛИСЬ' }}</p>
+            </div>
+
+            <div style="border: 1px solid var(--green); padding: 20px; background: rgba(0,0,0,0.3); position: relative; margin-top: 30px;">
+                <div style="position: absolute; top: -12px; left: 10px; background: #000; padding: 0 10px; font-size: 0.8rem; color: var(--green);">
+                    📜 ГАРАНТІЙНА ІНФОРМАЦІЯ
+                </div>
+                <pre style="background: transparent; border: none; font-family: inherit; font-size: 0.95rem; white-space: pre-wrap; margin: 0;">{{ service_record.warranty_info }}</pre>
+            </div>
+
+            <div style="margin-top: 40px; text-align: center;">
+                <button onclick="window.print()" class="action-button">
+                    🖨️ РОЗДРУКУВАТИ ОФІЦІЙНИЙ ЗВІТ
+                </button>
+            </div>
+        </div>
+
+    {% else %}
+        <div style="text-align: center; padding: 50px 20px; border: 2px solid #ff5050; background: rgba(255,80,80,0.05);">
+            <h2 style="color: #ff5050; text-shadow: 0 0 10px #ff5050;">☢ ДОСТУП ОБМЕЖЕНО ☢</h2>
+            <p style="margin: 20px 0; font-size: 1.1rem;">Для дешифрування технічного звіту та отримання гарантії необхідно сплатити послуги спеціаліста.</p>
+
+            <div style="background: #000; border: 1px solid #ff5050; display: inline-block; padding: 20px 40px; margin: 20px 0;">
+                <span style="font-size: 0.9rem; opacity: 0.7; display: block; margin-bottom: 5px;">ДО СПЛАТИ:</span>
+                <span style="font-size: 2rem; font-weight: bold; color: #fff;">{{ "%.2f"|format(service_record.price / 100) }} UAH</span>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <a href="/create-checkout-session/{{ problem.id }}" class="action-button" style="background: var(--green); color: #000; font-weight: bold; text-decoration: none; padding: 15px 30px;">
+                    💳 СПЛАТИТИ ЧЕРЕЗ STRIPE
+                </a>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.8rem; opacity: 0.5;">* Після оплати звіт стане доступним миттєво.</p>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

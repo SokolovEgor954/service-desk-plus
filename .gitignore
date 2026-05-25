@@ -1,0 +1,27 @@
+# Секрети та налаштування
+.env
+
+# Віртуальне оточення Python
+.venv/
+venv/
+ENV/
+
+# Кеш Python
+__pycache__/
+*.pyc
+
+# Завантажені користувачами зображення
+static/user_problem_image/*
+
+
+*.db
+*.sqlite3
+
+# Налаштування середовища розробки (PyCharm / VS Code)
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swpgit init

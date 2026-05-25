@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 900px; margin: 0 auto;">
+    <h2 style="text-align: center; margin-bottom: 30px;">> РЕЄСТР ВАШИХ ЗАПИТІВ</h2>
+
+    {% if message %}
+    <div class="terminal-panel" style="border-color: var(--green); color: var(--green); text-align: center; margin-bottom: 20px; padding: 10px;">
+        {{ message }}
+    </div>
+    {% endif %}
+
+    <div style="display: flex; flex-direction: column; gap: 15px;">
+        {% for p in problems %}
+        <div class="terminal-panel" style="display: flex; gap: 20px; align-items: center; padding: 15px; transition: transform 0.2s;" onmouseover="this.style.transform='translateX(10px)'" onmouseout="this.style.transform='translateX(0)'">
+
+            <div style="width: 80px; height: 80px; flex-shrink: 0; border: 1px solid var(--green); background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                {% if p.image_url %}
+                    <img src="{{ url_for('static', path='/' + p.image_url) }}"
+                         style="width: 100%; height: 100%; object-fit: cover; filter: sepia(100%) hue-rotate(70deg) brightness(1.2) contrast(1.2);">
+                {% else %}
+                    <div style="text-align: center; line-height: 1;">
+                        <span style="font-size: 2rem; opacity: 0.2;">☢</span>
+                        <p style="font-size: 0.5rem; margin: 0; opacity: 0.4;">NO IMG</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div style="flex-grow: 1;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <h3 style="margin: 0; font-size: 1.2rem; color: #fff;">{{ p.title }}</h3>
+                    <span style="font-size: 0.7rem; opacity: 0.5;">ID: #{{ p.id }}</span>
+                </div>
+
+                <div style="margin-top: 8px; display: flex; gap: 15px; align-items: center;">
+                    <span style="font-size: 0.8rem;">
+                        СТАТУС:
+                        <b style="color: {% if p.status == 'Завершено' %}#4cff80{% elif p.status == 'У роботі' %}#ff9900{% else %}var(--green){% endif %};">
+                            [{{ p.status.upper() }}]
+                        </b>
+                    </span>
+                    <span style="font-size: 0.8rem; opacity: 0.6;">
+                        ДАТА: {{ p.date_created.strftime('%d.%m.%Y') if p.date_created else '---' }}
+                    </span>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                {% if p.status == 'Завершено' %}
+                    <a href="/service_record_review?id={{ p.id }}" class="action-button" style="padding: 5px 15px; font-size: 0.8rem; background: rgba(76,255,128,0.1);">
+                        [ ЗВІТ / ЧЕК ]
+                    </a>
+                {% else %}
+                    <a href="/check_message?id={{ p.id }}" class="action-button" style="padding: 5px 15px; font-size: 0.8rem;">
+                        [ ВІДКРИТИ ]
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        {% else %}
+        <div class="terminal-panel" style="text-align: center; padding: 50px; opacity: 0.5; border-style: dashed;">
+            <p>> У ВАС ПОКИ НЕМАЄ АКТИВНИХ АБО ЗАВЕРШЕНИХ ЗАПИТІВ.</p>
+            <a href="/add_my_problem" style="color: var(--green); text-decoration: underline;">СТВОРИТИ ПЕРШИЙ ЗАПИТ</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="text-align: center; margin-top: 40px;">
+        <a href="/" style="color: var(--green); opacity: 0.6; text-decoration: none; font-size: 0.8rem;">
+            ← ПОВЕРНУТИСЯ ДО ЦЕНТРАЛЬНОГО ВУЗЛА
+        </a>
+    </div>
+</div>
+{% endblock %}

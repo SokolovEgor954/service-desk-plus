@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="terminal-panel" style="max-width: 600px; margin: 0 auto;">
+    <div class="terminal-header d-flex justify-content-between">
+        <span class="terminal-title">[ ОСОБОВА СПРАВА КОРИСТУВАЧА ]</span>
+        <span class="terminal-code">ID: {{ user.id }}</span>
+    </div>
+
+    <div class="terminal-body" style="margin-top: 20px;">
+        <p>> <span style="color: #fff;">ЛОГІН:</span> {{ user.username }}</p>
+        <p>> <span style="color: #fff;">EMAIL:</span> {{ user.email }}</p>
+        <p>> <span style="color: #fff;">СТАТУС:</span> {{ "АДМІНІСТРАТОР" if user.is_admin else "КОРИСТУВАЧ" }}</p>
+
+        <div style="margin-top: 30px; border: 1px dashed var(--green); padding: 20px; background: rgba(76,255,128,0.05);">
+            <h4 style="margin-top: 0;">☢ СИНХРОНІЗАЦІЯ З TELEGRAM</h4>
+            <p style="font-size: 0.9rem; opacity: 0.8;">Для отримання сповіщень надішліть цей код боту:</p>
+
+            <div style="background: #000; padding: 15px; text-align: center; border: 1px solid var(--green); margin: 15px 0;">
+                <code style="font-size: 1.5rem; color: var(--green); letter-spacing: 5px; font-weight: bold;">
+                    {{ tg_code }}
+                </code>
+            </div>
+
+            <p style="font-size: 0.8rem; margin: 0; opacity: 0.6;">
+                > Статус підключення: ПЕРЕВІРКА...
+            </p>
+        </div>
+    </div>
+</div>
+
+<div style="text-align: center; margin-top: 30px;">
+    <a href="/" style="font-size: 0.9rem; color: var(--green);">[ ПОВЕРНУТИСЯ НА ГОЛОВНУ ]</a>
+</div>
+{% endblock %}

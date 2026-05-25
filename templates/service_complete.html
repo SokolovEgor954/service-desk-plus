@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="terminal-panel" style="max-width: 600px; margin: 0 auto;">
+    <div style="text-align: center; border-bottom: 2px solid var(--green); padding-bottom: 15px; margin-bottom: 25px;">
+        <h2 style="margin: 0;">[ ЗАВЕРШЕННЯ ОБСЛУГОВУВАННЯ ]</h2>
+        <p style="opacity: 0.7; font-size: 0.9rem;">Запит ID: #{{ problem_id }}</p>
+    </div>
+
+    <form action="/service_complete" method="post" style="display: flex; flex-direction: column; gap: 20px;">
+        <input type="hidden" name="problem_id" value="{{ problem_id }}">
+
+        <div>
+            <label style="display: block; margin-bottom: 8px;">> ВИКОНАНІ РОБОТИ:</label>
+            <textarea name="work_done" required class="terminal-input" style="width: 100%; height: 120px; background: rgba(0,0,0,0.5); border: 1px solid var(--green); color: var(--green); padding: 10px; font-family: inherit;"></textarea>
+        </div>
+
+        <div>
+            <label style="display: block; margin-bottom: 8px;">> ВИКОРИСТАНІ КОМПЛЕКТУЮЧІ:</label>
+            <input type="text" name="parts_used" class="terminal-input" placeholder="Напр: Конденсатор 100мкФ, Термопаста" style="width: 100%; background: rgba(0,0,0,0.5); border: 1px solid var(--green); color: var(--green); padding: 10px; font-family: inherit;">
+        </div>
+
+        <div>
+            <label style="display: block; margin-bottom: 8px; color: #ff5050;">> ВАРТІСТЬ ПОСЛУГ (UAH):</label>
+            <input type="number" name="price" required min="1" placeholder="0.00" style="width: 100%; background: rgba(76,255,128,0.1); border: 1px solid #ff5050; color: #fff; padding: 10px; font-family: inherit; font-size: 1.2rem;">
+            <small style="opacity: 0.5; display: block; margin-top: 5px;">* Користувач не отримає звіт до повної оплати цієї суми.</small>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <button type="submit" class="action-button" style="width: 100%; font-weight: bold;">
+                [ ПІДТВЕРДИТИ ЗАВЕРШЕННЯ ТА ВИСТАВИТИ РАХУНОК ]
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: flex; flex-direction: column; gap: 30px;">
+
+    <h2 style="text-align: center; margin: 0;">[ ГЛОБАЛЬНА СТАТИСТИКА СИСТЕМИ ]</h2>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+
+        <div class="terminal-panel" style="text-align: center; border-color: var(--green); background: rgba(76,255,128,0.05);">
+            <span style="display: block; font-size: 0.8rem; opacity: 0.7; margin-bottom: 10px;">ЗАГАЛЬНИЙ ВИРУЧОК (ОПЛАЧЕНО):</span>
+            <span style="font-size: 2rem; color: var(--green); font-weight: bold; text-shadow: 0 0 10px var(--green);">
+                {{ "%.2f"|format(total_revenue) }} UAH
+            </span>
+        </div>
+
+        <div class="terminal-panel" style="text-align: center;">
+            <span style="display: block; font-size: 0.8rem; opacity: 0.7; margin-bottom: 10px;">АКТИВНІ ЗАПИТИ:</span>
+            <span style="font-size: 2rem; color: #fff;">
+                {{ stats['В обробці'] + stats['У роботі'] + stats['Є відповідь'] }}
+            </span>
+        </div>
+
+        <div class="terminal-panel" style="text-align: center; border-color: #444;">
+            <span style="display: block; font-size: 0.8rem; opacity: 0.7; margin-bottom: 10px;">АРХІВ (ЗАВЕРШЕНО):</span>
+            <span style="font-size: 2rem; color: rgba(255,255,255,0.5);">
+                {{ stats['Завершено'] }}
+            </span>
+        </div>
+    </div>
+
+    <div class="terminal-panel" style="padding: 0; overflow: hidden;">
+        <div style="background: rgba(76,255,128,0.1); padding: 15px; border-bottom: 1px solid var(--green);">
+            <h3 style="margin: 0; font-size: 1rem;">> ЖУРНАЛ ВСІХ ПОДІЙ</h3>
+        </div>
+
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left;">
+                <thead>
+                    <tr style="border-bottom: 1px solid rgba(76,255,128,0.2); background: rgba(0,0,0,0.3);">
+                        <th style="padding: 15px;">ID</th>
+                        <th style="padding: 15px;">ОБ'ЄКТ</th>
+                        <th style="padding: 15px;">ДАТА СТВОРЕННЯ</th>
+                        <th style="padding: 15px;">СТАТУС</th>
+                        <th style="padding: 15px;">ДІЯ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in problems %}
+                    <tr style="border-bottom: 1px solid rgba(76,255,128,0.1); transition: background 0.3s;" onmouseover="this.style.background='rgba(76,255,128,0.05)'" onmouseout="this.style.background='transparent'">
+                        <td style="padding: 15px; color: var(--green);">#{{ p.id }}</td>
+                        <td style="padding: 15px; font-weight: bold;">{{ p.title }}</td>
+                        <td style="padding: 15px; opacity: 0.7;">{{ p.date_created.strftime('%d.%m.%Y %H:%M') if p.date_created else '---' }}</td>
+                        <td style="padding: 15px;">
+                            {% if p.status == 'Завершено' %}
+                                <span style="color: #4cff80; border: 1px solid #4cff80; padding: 2px 6px; font-size: 0.7rem;">[ ЗАВЕРШЕНО ]</span>
+                            {% elif p.status == 'У роботі' %}
+                                <span style="color: #ff9900; border: 1px solid #ff9900; padding: 2px 6px; font-size: 0.7rem;">[ У РОБОТІ ]</span>
+                            {% elif p.status == 'Є відповідь' %}
+                                <span style="color: #00ccff; border: 1px solid #00ccff; padding: 2px 6px; font-size: 0.7rem;">[ ВІДПОВІДЬ ]</span>
+                            {% else %}
+                                <span style="color: #fff; border: 1px solid #fff; padding: 2px 6px; font-size: 0.7rem;">[ НОВИЙ ]</span>
+                            {% endif %}
+                        </td>
+                        <td style="padding: 15px;">
+                            <a href="/problem?problem_id={{ p.id }}" style="color: var(--green); text-decoration: none; font-weight: bold;">[ ПЕРЕГЛЯД ]</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="text-align: right; margin-bottom: 10px;">
+        <a href="/admins_stats" class="action-button" style="font-size: 0.8rem; background: rgba(76,255,128,0.1);">
+            [ ДЕТАЛЬНА СТАТИСТИКА АДМІНІСТРАТОРІВ ]
+        </a>
+    </div>
+
+    <div style="text-align: center; margin-top: 10px;">
+        <a href="/" style="color: var(--green); opacity: 0.6; text-decoration: none; font-size: 0.8rem;">← ПОВЕРНУТИСЯ ДО ГОЛОВНОГО ТЕРМІНАЛУ</a>
+    </div>
+
+</div>
+{% endblock %}

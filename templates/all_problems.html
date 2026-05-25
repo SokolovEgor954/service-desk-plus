@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+    <h2 style="margin-bottom: 40px;">> ЧЕРГА НОВИХ ЗВЕРНЕНЬ</h2>
+
+    <div style="width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 25px;">
+        {% for p in problems %}
+        <div class="terminal-panel" style="box-sizing: border-box; width: 100%;">
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(76,255,128,0.2); padding-bottom: 10px; margin-bottom: 15px; font-size: 0.9rem;">
+                <span style="font-weight: bold; color: var(--green);">[ НОВИЙ ЗАПИТ ]</span>
+                <span style="opacity: 0.6;">{{ p.date_created.strftime('%d.%m.%Y %H:%M') if p.date_created else '' }}</span>
+            </div>
+
+            <h3 style="margin: 0 0 10px 0; font-size: 1.4rem; text-shadow: 0 0 10px var(--green);">☢ {{ p.title }}</h3>
+            <p style="margin: 0; opacity: 0.8; font-size: 0.9rem;">ID: #{{ p.id }}</p>
+
+            <div style="margin-top: 25px;">
+                <a href="/problem?problem_id={{ p.id }}" class="action-button" style="display: block; width: 100%; box-sizing: border-box; text-decoration: none;">
+                    [ ВІДКРИТИ ЗАПИТ ДЛЯ АНАЛІЗУ ]
+                </a>
+            </div>
+        </div>
+        {% else %}
+        <div class="terminal-panel" style="text-align: center; padding: 40px; border-style: dashed; opacity: 0.6; width: 100%; box-sizing: border-box;">
+            <p style="margin: 0;">> СИСТЕМА ЧИСТА. НОВИХ ЗВЕРНЕНЬ НЕ ВИЯВЛЕНО.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="margin-top: 40px;">
+        <a href="/" style="font-size: 0.8rem; color: var(--green); opacity: 0.7; text-decoration: none;">
+            <-- ПОВЕРНУТИСЯ ДО ГОЛОВНОГО МЕНЮ
+        </a>
+    </div>
+</div>
+{% endblock %}
